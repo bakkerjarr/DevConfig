@@ -34,6 +34,9 @@ write_profile_config() {
     cat <<PROFILE_CONFIG
 
 # Environment variables for login shells
+if grep -qi 'microsoft.*WSL2' /proc/sys/kernel/osrelease 2>/dev/null; then
+    export BROWSER="/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+fi
 export EDITOR=/usr/bin/vi
 PROFILE_CONFIG
 }
